@@ -245,4 +245,3 @@ Perspectivas: validação externa independente, avaliação de robustez a difere
 
 Projeto acadêmico de Visão Computacional — 2026.
 
-Licença do código a definir pela autora. Os dados e recursos de terceiros permanecem sujeitos às respectivas licenças.
