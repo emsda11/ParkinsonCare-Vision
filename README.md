@@ -459,6 +459,30 @@ Perspectivas: validação externa independente, avaliação de robustez a difere
 
 Projeto acadêmico de Visão Computacional - 2026.
 
-## ⚠️ Aviso científico
+## Aviso científico
 
 O ParkinsonCare Vision é uma ferramenta de pesquisa experimental. Não realiza diagnóstico clínico, não substitui avaliações médicas e não deve ser utilizado isoladamente para decisões terapêuticas.
+
+## Conjunto de dados - HUBU-FIS Finger Tapping
+
+Para o desenvolvimento e a avaliação experimental do ParkinsonCare Vision, foi utilizado o conjunto de dados HUBU-FIS Finger Tapping Dataset, disponibilizado na plataforma Zenodo.
+
+O conjunto de dados é composto por 234 gravações em vídeo de pacientes diagnosticados com a doença de Parkinson, realizando o teste padronizado de Finger Tapping, uma avaliação motora  utilizada em contextos clínicos e científicos.
+
+Os vídeos foram coletados no âmbito de um estudo colaborativo entre pesquisadores da Universidade de Burgos e do Hospital Universitário de Burgos, na Espanha, financiado pelo projeto PI19/00670 do Ministério da Ciência, Inovação e Universidades e do Instituto de Saúde Carlos III.
+
+De acordo com os autores, todas as gravações foram obtidas mediante aprovação ética e consentimento informado dos participantes.
+
+Autores e responsáveis pelo conjunto de dados
+
+**Javier Amo-Salas** - Curadoria dos dados. [ORCID](https://orcid.org/0009-0004-7037-0856)
+**Álvaro García-Bustillo** - Coleta dos dados. [ORCID](https://orcid.org/0000-0003-2561-1003)
+**Esther Cubo** - Supervisão da pesquisa. [ORCID](https://orcid.org/0000-0003-0018-1182)
+
+## Link para acesso ao conjunto de dados
+
+**Plataforma:** Zenodo
+**Dataset:** HUBU-FIS Finger Tapping
+**Repositório:** https://zenodo.org/records/17738775
+
+
