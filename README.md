@@ -155,6 +155,220 @@ python -m pip check
 
 Dependências principais: NumPy, pandas, OpenCV contrib, MediaPipe, SciPy, Matplotlib, Plotly, Scikit-learn, Streamlit e joblib. FFmpeg é opcional para reprodução de vídeos anotados em H.264 no navegador.
 
+
+## 🚀 Instalação e execução
+
+### 1. Pré-requisitos
+
+Antes de executar o projeto, certifique-se de possuir:
+
+- Python 3.12 (versão utilizada no desenvolvimento: 3.12.10);
+- Git;
+- Visual Studio Code (opcional);
+- Webcam (opcional, para avaliações em tempo real);
+- FFmpeg (opcional, para reprodução dos vídeos com landmarks no navegador).
+
+### 2. Criar o ambiente virtual
+
+```bash
+python -m venv .venv
+```
+
+### 3. Ativar o ambiente virtual
+
+**Windows — PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Caso ocorra um erro de permissão:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows — CMD:**
+
+```cmd
+.venv\Scripts\activate.bat
+```
+### 4. Atualizar o gerenciador de pacotes
+
+```bash
+python -m pip install --upgrade pip
+```
+
+### 5. Instalar as dependências
+
+Todas as dependências do projeto estão especificadas no arquivo `requirements.txt`.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Verificar as dependências
+
+```bash
+python -m pip check
+```
+
+Para verificar a importação das principais bibliotecas:
+
+```bash
+python -c "import cv2, mediapipe, numpy, pandas, streamlit, sklearn, scipy, plotly; print('Dependencias instaladas com sucesso!')"
+```
+
+### 7. Executar o ParkinsonCare Vision
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+O sistema estará disponível em:
+
+http://localhost:8501
+
+O dashboard requer o arquivo `dataset_cinematico.csv` e os resultados experimentais correspondentes às funcionalidades utilizadas.
+
+### 8. Acessar por outros dispositivos
+
+Para disponibilizar o sistema em uma rede local confiável:
+
+```bash
+python -m streamlit run dashboard.py --server.address 0.0.0.0
+```
+
+Identifique o endereço IP do computador servidor.
+
+No Windows:
+
+```powershell
+ipconfig
+```
+
+No Linux:
+
+```bash
+hostname -I
+```
+
+Em outro dispositivo conectado à mesma rede, acesse:
+
+http://IP_DO_COMPUTADOR:8501
+
+A captura pela webcam local utiliza a câmera do computador que executa o Streamlit. Para utilizar vídeos gravados em outros dispositivos, utilize a funcionalidade de upload.
+
+Não exponha o sistema à internet sem implementar autenticação e mecanismos de proteção dos dados.
+
+### 9. Encerrar a aplicação
+
+No terminal, pressione:
+
+`Ctrl + C`
+
+Para desativar o ambiente virtual:
+
+```bash
+deactivate
+```
+
+---
+
+## 📊 Reprodução dos experimentos científicos
+
+Para reproduzir os experimentos, obtenha previamente o dataset HUBU-FIS Finger Tapping:
+
+https://doi.org/10.5281/zenodo.17738775
+
+Organize os arquivos na pasta `dataset/`, respeitando a estrutura esperada pelos scripts e as condições de uso da base.
+
+### Inspeção do dataset
+
+```bash
+python inspecionar_dataset.py
+```
+
+### Extração das características cinemáticas
+
+```bash
+python extrair_caracteristicas.py --limite 0
+```
+
+### Análise estatística
+
+```bash
+python analise_estatistica.py
+```
+
+### Validação experimental
+
+```bash
+python validacao.py
+```
+
+Após preencher as contagens manuais necessárias:
+
+```bash
+python analise_validacao.py
+```
+
+### Avaliação da filtragem
+
+```bash
+python avaliar_filtragem.py
+```
+
+### Análise de sensibilidade
+
+```bash
+python analise_sensibilidade.py
+```
+
+### Treinamento dos classificadores
+
+```bash
+python treinar_mlp.py
+```
+
+### Otimização da rede neural
+
+Busca reduzida de hiperparâmetros:
+
+```bash
+python otimizar_mlp.py --rapido
+```
+
+Busca completa:
+
+```bash
+python otimizar_mlp.py
+```
+
+### Benchmark computacional
+
+```bash
+python benchmark_modelos.py
+```
+
+### Exportação da rede neural compacta
+
+```bash
+python exportar_modelo_leve.py
+```
+
+### Visualização dos resultados
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+Os resultados serão armazenados nos respectivos diretórios experimentais do projeto.
+
+---
+
+
 ## Execução e reprodução
 
 Organize os vídeos e o arquivo `fis_diagnostic.csv` na pasta `dataset/`, conforme os caminhos esperados pelos scripts.
@@ -241,7 +455,10 @@ Perspectivas: validação externa independente, avaliação de robustez a difere
 
 ## Autoria e licença
 
-**Edjane Mikaelly Silva de Azevêdo** — Programa de Pós-Graduação em Tecnologia da Informação, Universidade Federal do Rio Grande do Norte (UFRN).
+**Edjane Mikaelly Silva de Azevêdo** - Programa de Pós-Graduação em Tecnologia da Informação, Universidade Federal do Rio Grande do Norte (UFRN).
 
-Projeto acadêmico de Visão Computacional — 2026.
+Projeto acadêmico de Visão Computacional - 2026.
 
+## ⚠️ Aviso científico
+
+O ParkinsonCare Vision é uma ferramenta de pesquisa experimental. Não realiza diagnóstico clínico, não substitui avaliações médicas e não deve ser utilizado isoladamente para decisões terapêuticas.
